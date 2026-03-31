@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Katalog Harga Modal — FF & ML</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080c14;
+    --surface: #0f1623;
+    --surface2: #161e2e;
+    --border: #1e2d45;
+    --ff: #ff5722;
+    --ff2: #ff8a50;
+    --ml: #0ea5e9;
+    --ml2: #38bdf8;
+    --gold: #f5c518;
+    --legend: #a855f7;
+    --supreme: #22d3a0;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  /* Background mesh */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 20% 10%, #ff572210 0%, transparent 60%),
+      radial-gradient(ellipse 50% 35% at 80% 90%, #0ea5e910 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 32px 16px 60px;
+  }
+
+  /* Header */
+  header {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  .logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.4rem, 4vw, 2.2rem);
+    font-weight: 900;
+    letter-spacing: 3px;
+    background: linear-gradient(135deg, var(--ff2), var(--ml2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 6px;
+  }
+
+  .tagline {
+    font-size: 0.78rem;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* Search + filter bar */
+  .toolbar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    align-items: center;
+  }
+
+  .search-wrap {
+    position: relative;
+    flex: 1;
+    min-width: 180px;
+  }
+
+  .search-wrap svg {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    pointer-events: none;
+  }
+
+  input[type="text"] {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 12px 10px 38px;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  input[type="text"]:focus { border-color: var(--ml); }
+  input[type="text"]::placeholder { color: var(--muted); }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    gap: 8px;
+    background: var(--surface);
+    padding: 5px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+
+  .tab {
+    padding: 8px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .tab.ff.active {
+    background: linear-gradient(135deg, #ff5722cc, #ff8a5066);
+    color: var(--ff2);
+    box-shadow: 0 0 14px #ff572233;
+  }
+
+  .tab.ml.active {
+    background: linear-gradient(135deg, #0ea5e9cc, #38bdf866);
+    color: var(--ml2);
+    box-shadow: 0 0 14px #0ea5e933;
+  }
+
+  .tab:hover:not(.active) { color: var(--text); }
+
+  /* Tier selector */
+  .tier-bar {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .tier-label {
+    font-size: 0.7rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-right: 4px;
+  }
+
+  .tier-btn {
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    background: var(--surface2);
+    transition: all 0.2s;
+  }
+
+  .tier-btn[data-tier="normal"].active { border-color: var(--muted); color: var(--text); }
+  .tier-btn[data-tier="pro"].active { border-color: var(--gold); color: var(--gold); background: #f5c51811; }
+  .tier-btn[data-tier="legend"].active { border-color: var(--legend); color: var(--legend); background: #a855f711; }
+  .tier-btn[data-tier="supreme"].active { border-color: var(--supreme); color: var(--supreme); background: #22d3a011; }
+  .tier-btn:not(.active) { color: var(--muted); }
+  .tier-btn:hover:not(.active) { color: var(--text); border-color: #333; }
+
+  /* Table */
+  .table-container {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .table-header-row {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    padding: 10px 16px;
+    font-size: 0.7rem;
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 1.5px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface2);
+    color: var(--muted);
+  }
+
+  .item-row {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid #ffffff08;
+    transition: background 0.15s;
+    gap: 12px;
+  }
+
+  .item-row:last-child { border-bottom: none; }
+  .item-row:hover { background: #ffffff06; }
+
+  .item-name {
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--white);
+  }
+
+  .item-price {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-align: right;
+    min-width: 100px;
+  }
+
+  .price-normal { color: #94a3b8; }
+  .price-pro { color: var(--gold); }
+  .price-legend { color: var(--legend); }
+  .price-supreme { color: var(--supreme); }
+
+  /* Copy button */
+  .copy-btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s;
+    white-space: nowrap;
+    letter-spacing: 0.5px;
+  }
+
+  .copy-btn:hover {
+    border-color: #4ade80;
+    color: #4ade80;
+    background: #4ade8011;
+  }
+
+  .copy-btn.copied {
+    border-color: #4ade80;
+    color: #4ade80;
+    background: #4ade8022;
+  }
+
+  .copy-btn svg { flex-shrink: 0; }
+
+  /* Copy all row button */
+  .copy-all-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s;
+    white-space: nowrap;
+  }
+  .copy-all-row:hover { border-color: var(--ml); color: var(--ml2); background: #0ea5e911; }
+  .copy-all-row.copied { border-color: #4ade80; color: #4ade80; background: #4ade8011; }
+
+  /* Header actions */
+  .header-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .count-badge {
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  .count-badge span {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .btn-copy-all {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s;
+    letter-spacing: 0.5px;
+  }
+
+  .btn-copy-all:hover { border-color: #4ade80; color: #4ade80; background: #4ade8011; }
+  .btn-copy-all.copied { border-color: #4ade80; color: #4ade80; background: #4ade8022; }
+
+  /* Empty state */
+  .empty {
+    padding: 40px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  /* Format selector */
+  .format-bar {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .fmt-label {
+    font-size: 0.7rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-right: 4px;
+  }
+
+  .fmt-btn {
+    padding: 5px 12px;
+    border-radius: 8px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    color: var(--muted);
+    transition: all 0.2s;
+  }
+
+  .fmt-btn.active {
+    border-color: var(--ml);
+    color: var(--ml2);
+    background: #0ea5e911;
+  }
+
+  .fmt-btn:hover:not(.active) { color: var(--text); }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #22d3a0;
+    color: #000;
+    padding: 10px 22px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 0.82rem;
+    opacity: 0;
+    transition: all 0.3s;
+    z-index: 999;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  @media (max-width: 600px) {
+    .item-price { min-width: 80px; font-size: 0.75rem; }
+    .item-name { font-size: 0.82rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="logo">💎 TOPUP PRICE LIST</div>
+    <div class="tagline">UniPlay Reseller · Harga Modal · Update 05/03/2026</div>
+  </header>
+
+  <!-- Toolbar -->
+  <div class="toolbar">
+    <div class="search-wrap">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" id="searchInput" placeholder="Cari denom... (contoh: 86, 1000, twilight)" oninput="render()">
+    </div>
+    <div class="tabs">
+      <button class="tab ff active" onclick="setGame('ff')">🔥 FREE FIRE</button>
+      <button class="tab ml" onclick="setGame('ml')">⚔️ ML</button>
+    </div>
+  </div>
+
+  <!-- Tier & Format -->
+  <div class="tier-bar">
+    <span class="tier-label">Tier:</span>
+    <button class="tier-btn active" data-tier="normal" onclick="setTier('normal')">Normal</button>
+    <button class="tier-btn" data-tier="pro" onclick="setTier('pro')">PRO</button>
+    <button class="tier-btn" data-tier="legend" onclick="setTier('legend')">LEGEND</button>
+    <button class="tier-btn" data-tier="supreme" onclick="setTier('supreme')">SUPREME</button>
+  </div>
+
+  <div class="format-bar">
+    <span class="fmt-label">Salin sebagai:</span>
+    <button class="fmt-btn active" data-fmt="price" onclick="setFmt('price')">Harga saja</button>
+    <button class="fmt-btn" data-fmt="full" onclick="setFmt('full')">Nama + Harga</button>
+    <button class="fmt-btn" data-fmt="wa" onclick="setFmt('wa')">Format WA</button>
+  </div>
+
+  <!-- Actions row -->
+  <div class="header-actions">
+    <div class="count-badge">Menampilkan <span id="countBadge">0</span> produk</div>
+    <button class="btn-copy-all" id="btnCopyAll" onclick="copyAll()">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      Salin Semua
+    </button>
+  </div>
+
+  <!-- Table -->
+  <div class="table-container">
+    <div class="table-header-row">
+      <div>PRODUK</div>
+      <div style="text-align:right">HARGA</div>
+      <div></div>
+    </div>
+    <div id="tableBody"></div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const ffData = [
+  ["55 Diamonds", 8748, 8424, 8181, 8141],
+  ["70 Diamonds", 9720, 9360, 9090, 9045],
+  ["80 Diamonds", 11664, 11232, 10908, 10854],
+  ["100 Diamonds", 15552, 14976, 14544, 14472],
+  ["120 Diamonds", 17496, 16848, 16362, 16281],
+  ["130 Diamonds", 19440, 18720, 18180, 18090],
+  ["140 Diamonds", 19440, 18720, 18180, 18090],
+  ["145 Diamonds", 20412, 19656, 19089, 18995],
+  ["150 Diamonds", 21384, 20592, 19998, 19899],
+  ["190 Diamonds", 27216, 26208, 25452, 25326],
+  ["200 Diamonds", 29160, 28080, 27270, 27135],
+  ["210 Diamonds", 29160, 28080, 27270, 27135],
+  ["Mingguan Membership", 29750, 28648, 27821, 27684],
+  ["280 Diamonds", 38880, 37440, 36360, 36180],
+  ["BP Card", 44182, 42545, 41318, 41114],
+  ["355 Diamonds", 48600, 46800, 45450, 45225],
+  ["420 Diamonds", 58320, 56160, 54540, 54270],
+  ["500 Diamonds", 69012, 66456, 64539, 64220],
+  ["510 Diamonds", 70956, 68328, 66357, 66029],
+  ["565 Diamonds", 77760, 74880, 72720, 72360],
+  ["635 Diamonds", 87480, 84240, 81810, 81405],
+  ["Bulanan Membership", 89248, 85942, 83463, 83050],
+  ["720 Diamonds", 97200, 93600, 90900, 90450],
+  ["800 Diamonds", 108864, 104832, 101808, 101304],
+  ["860 Diamonds", 116640, 112320, 109080, 108540],
+  ["930 Diamonds", 126360, 121680, 118170, 117585],
+  ["1000 Diamonds", 136080, 131040, 127260, 126630],
+];
+
+const mlData = [
+  ["86 Diamonds (78+8 Bonus)", 20563, 20172, 19976, 19780],
+  ["One Time Weekly Diamond", 26046, 25550, 25302, 25054],
+  ["172 Diamonds (156+16 Bonus)", 41172, 40387, 39995, 39603],
+  ["Weekly Diamond Pass x2", 52093, 51100, 50604, 50108],
+  ["257 Diamonds (234+23 Bonus)", 61460, 60289, 59704, 59118],
+  ["Weekly Diamond Pass x3", 78139, 76651, 75906, 75162],
+  ["Weekly Diamond Pass x4", 104185, 102201, 101208, 100216],
+  ["Twilight Pass", 135806, 133219, 131926, 130632],
+  ["Weekly Diamond Pass x5", 130232, 127751, 126511, 125270],
+  ["706 Diamonds (625+81 Bonus)", 164548, 161413, 159846, 158279],
+  ["2195 Diamonds (1860+335 Bonus)", 493735, 484331, 479628, 474926],
+  ["3688 Diamonds (3099+589 Bonus)", 822923, 807248, 799411, 791573],
+  ["5532 Diamonds (4649+883 Bonus)", 1234406, 1210894, 1199138, 1187381],
+  ["9288 Diamonds (7740+1548 Bonus)", 2057329, 2018142, 1998548, 1978955],
+];
+
+let currentGame = 'ff';
+let currentTier = 'normal';
+let currentFmt = 'price';
+
+const tierIndex = { normal: 1, pro: 2, legend: 3, supreme: 4 };
+
+function fmt(n) {
+  return 'Rp' + n.toLocaleString('id-ID');
+}
+
+function setGame(g) {
+  currentGame = g;
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+  document.querySelector('.tab.' + g).classList.add('active');
+  render();
+}
+
+function setTier(t) {
+  currentTier = t;
+  document.querySelectorAll('.tier-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector('.tier-btn[data-tier="' + t + '"]').classList.add('active');
+  render();
+}
+
+function setFmt(f) {
+  currentFmt = f;
+  document.querySelectorAll('.fmt-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector('.fmt-btn[data-fmt="' + f + '"]').classList.add('active');
+}
+
+function getFiltered() {
+  const data = currentGame === 'ff' ? ffData : mlData;
+  const q = document.getElementById('searchInput').value.toLowerCase().trim();
+  if (!q) return data;
+  return data.filter(r => r[0].toLowerCase().includes(q));
+}
+
+function getCopyText(name, price) {
+  if (currentFmt === 'price') return fmt(price);
+  if (currentFmt === 'full') return name + ' - ' + fmt(price);
+  if (currentFmt === 'wa') {
+    const game = currentGame === 'ff' ? 'Free Fire' : 'Mobile Legends';
+    return '💎 ' + game + '\n' + name + '\nHarga: *' + fmt(price) + '*';
+  }
+}
+
+function copyText(text, btn) {
+  navigator.clipboard.writeText(text).then(() => {
+    btn.classList.add('copied');
+    btn.innerHTML = `<svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Tersalin!`;
+    showToast('✓ Tersalin ke clipboard!');
+    setTimeout(() => {
+      btn.classList.remove('copied');
+      btn.innerHTML = `<svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Salin`;
+    }, 2000);
+  });
+}
+
+function copyAll() {
+  const filtered = getFiltered();
+  const idx = tierIndex[currentTier];
+  const game = currentGame === 'ff' ? 'Free Fire' : 'Mobile Legends';
+  const tierName = currentTier.charAt(0).toUpperCase() + currentTier.slice(1);
+  let lines = [];
+
+  if (currentFmt === 'wa') {
+    lines.push('💎 *Harga Modal ' + game + ' — ' + tierName + '*');
+    lines.push('');
+    filtered.forEach(r => {
+      lines.push('• ' + r[0] + ' → *' + fmt(r[idx]) + '*');
+    });
+  } else if (currentFmt === 'full') {
+    filtered.forEach(r => lines.push(r[0] + ' - ' + fmt(r[idx])));
+  } else {
+    filtered.forEach(r => lines.push(fmt(r[idx])));
+  }
+
+  const text = lines.join('\n');
+  const btn = document.getElementById('btnCopyAll');
+  navigator.clipboard.writeText(text).then(() => {
+    btn.classList.add('copied');
+    btn.innerHTML = `<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Tersalin!`;
+    showToast('✓ ' + filtered.length + ' item tersalin!');
+    setTimeout(() => {
+      btn.classList.remove('copied');
+      btn.innerHTML = `<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Salin Semua`;
+    }, 2500);
+  });
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function priceClass(tier) {
+  return { normal: 'price-normal', pro: 'price-pro', legend: 'price-legend', supreme: 'price-supreme' }[tier];
+}
+
+function render() {
+  const filtered = getFiltered();
+  const idx = tierIndex[currentTier];
+  const pc = priceClass(currentTier);
+  const tbody = document.getElementById('tableBody');
+  document.getElementById('countBadge').textContent = filtered.length;
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = '<div class="empty">Tidak ada produk ditemukan 🔍</div>';
+    return;
+  }
+
+  tbody.innerHTML = filtered.map((r, i) => {
+    const price = r[idx];
+    return `
+    <div class="item-row">
+      <div class="item-name">${r[0]}</div>
+      <div class="item-price ${pc}">${fmt(price)}</div>
+      <button class="copy-btn" onclick="copyText(getCopyText('${r[0].replace(/'/g,"\\'")}', ${price}), this)">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        Salin
+      </button>
+    </div>`;
+  }).join('');
+}
+
+render();
+</script>
+</body>
+</html>
